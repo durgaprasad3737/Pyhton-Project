@@ -9,17 +9,24 @@ while True :
     chance = random.randint(1,100)
 
     while True:
-        choice = int(input("Guess the number between 1 to 100 (press 0 to exit): "))
-        if choice== chance:
-            print("Congrats You Gussed it right")
-            break
-        elif choice == 0:
-            break
-        elif choice > chance :
-            print("Too High")
+        
+        try:
+            choice = int(input("Guess the number between 1 to 100 (press 0 to exit): "))
+
+            if choice== chance:
+                print("Congrats You Gussed it right")
+                break
+            elif choice == 0:
+                break
+            elif choice > chance :
+                print("Too High")
+            elif choice < chance:
+                print ("Too Low")
             
-        elif choice < chance:
-            print ("Too Low")
+        except ValueError:
+            print("Enter Valid Input")
+            continue
+        
             
        
     
