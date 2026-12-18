@@ -4,32 +4,44 @@ When the game begins, a fleet of aliens fills the sky and moves across and down 
 
 If an alien hits the player's ship or reaches the bottom of the screen, the player loses a ship. If the player loses three ships, the game ends."""
 
-import sys 
-import pygame 
+
+import sys
+import pygame
 from settings import Settings
+from ship import Ship
 
 class AlienInvasion:
-    """Overall Class to manage game assets and behaviour"""
+    """Overall class to manage game assets and behaviour."""
+
     def __init__(self):
-        """Initialize the game, and cerate the game resources."""
         pygame.init()
         self.settings = Settings()
 
-        self.screen = pygame.display.set_mode((self.settings.screen_width,self.settings.screen_height))
+        self.screen = pygame.display.set_mode(
+            (self.settings.screen_width, self.settings.screen_height)
+        )
         pygame.display.set_caption("Alien Invasion")
-        
+
+        self.ship = Ship(self)
 
     def run_game(self):
-        """Start the main loop of the game"""
+        """Start the main loop of the game."""
         while True:
-            """watch for keyboard and mouse events"""
+            # Watch for keyboard and mouse events.
             for event in pygame.event.get():
-                if event.type==pygame.QUIT:
+                if event.type == pygame.QUIT:
+                    pygame.quit()
                     sys.exit()
-                
-    """makes the most recently drawn visible"""
-    pygame.display.flip()
 
-    """redraw the screen during each pass through the loop """
-    self.screen.fill(self.settings.bg_color)
+            # Redraw the screen during each pass.
+            self.screen.fill(self.settings.bg_color)
+            self.ship.blitme()
+
+            # Make the latest drawing visible.
+            pygame.display.flip()
+
+
+ai_game = AlienInvasion()
+ai_game.run_game()
+
 
