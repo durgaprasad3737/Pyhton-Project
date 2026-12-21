@@ -1,4 +1,4 @@
-import pygame
+import pygam
 
 class Ship:
     """A class to manage the ship."""
@@ -9,7 +9,7 @@ class Ship:
         self.screen_rect = ai_game.screen.get_rect()
 
         # Load the ship image and get its rect.
-        self.image = pygame.image.load("ship.png")
+        self.image = pygam.image.load("ship.png")
         self.rect = self.image.get_rect()
 
         # Start each new ship at the bottom centre.

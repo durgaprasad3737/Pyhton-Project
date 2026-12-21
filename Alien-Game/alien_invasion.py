@@ -6,7 +6,7 @@ If an alien hits the player's ship or reaches the bottom of the screen, the play
 
 
 import sys
-import pygame
+import pygam
 from settings import Settings
 from ship import Ship
 
@@ -14,13 +14,13 @@ class AlienInvasion:
     """Overall class to manage game assets and behaviour."""
 
     def __init__(self):
-        pygame.init()
+        pygam.init()
         self.settings = Settings()
 
-        self.screen = pygame.display.set_mode(
+        self.screen = pygam.display.set_mode(
             (self.settings.screen_width, self.settings.screen_height)
         )
-        pygame.display.set_caption("Alien Invasion")
+        pygam.display.set_caption("Alien Invasion")
 
         self.ship = Ship(self)
 
@@ -28,9 +28,9 @@ class AlienInvasion:
         """Start the main loop of the game."""
         while True:
             # Watch for keyboard and mouse events.
-            for event in pygame.event.get():
-                if event.type == pygame.QUIT:
-                    pygame.quit()
+            for event in pygam.event.get():
+                if event.type == pygam.QUIT:
+                    pygam.quit()
                     sys.exit()
 
             # Redraw the screen during each pass.
@@ -38,7 +38,7 @@ class AlienInvasion:
             self.ship.blitme()
 
             # Make the latest drawing visible.
-            pygame.display.flip()
+            pygam.display.flip()
 
 
 ai_game = AlienInvasion()
